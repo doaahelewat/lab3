@@ -1,0 +1,297 @@
+
+/* TODO 1: متغيرات CSS داخل :root */
+:root {
+  --primary: #4caf50;
+  --bg-dark: #0f0f1a;
+  --bg-card: #1a1a2e;
+  --text: #e0e0e0;
+  --radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-dark);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  line-height: 1.6;
+}
+
+/* الهيدر والتنقل (TODO 2) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 6%;
+  background: rgba(15, 15, 26, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 0;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-link::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* القسم الرئيسي (TODO 3) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 88px 6% 64px;
+  text-align: center;
+}
+
+.hero-title {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.hero-subtitle {
+  margin: 0 auto 28px;
+  max-width: 680px;
+  opacity: 0;
+  color: rgba(224, 224, 224, 0.88);
+  animation: fadeInUp 0.8s ease 0.25s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease 0.45s forwards;
+}
+
+.btn-primary,
+.btn-secondary,
+.project-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-primary,
+.project-btn {
+  background: var(--primary);
+  color: #0f0f1a;
+}
+
+.btn-primary:hover,
+.project-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(76, 175, 80, 0.35);
+}
+
+.btn-secondary {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-secondary:hover {
+  background: rgba(76, 175, 80, 0.12);
+}
+
+/* الأقسام العامة */
+main section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 6%;
+}
+
+main h2 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+}
+
+.section-subtitle {
+  margin: 0 0 28px;
+  color: rgba(224, 224, 224, 0.75);
+}
+
+/* قسم المهارات (TODO 4) */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: var(--transition);
+}
+
+.skill-card h3 {
+  margin: 0 0 8px;
+  color: var(--primary);
+}
+
+.skill-card p {
+  margin: 0;
+  color: rgba(224, 224, 224, 0.85);
+}
+
+.skill-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(76, 175, 80, 0.35);
+}
+
+/* قسم المشاريع (TODO 5) */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(15, 15, 26, 0.88);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.project-overlay h3 {
+  margin: 0;
+}
+
+.project-tags {
+  font-size: 0.9rem;
+  color: var(--primary);
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+/* قسم التواصل والفوتر */
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.contact-links a {
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: var(--transition);
+}
+
+.contact-links a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 28px 6%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(224, 224, 224, 0.7);
+}
+
+/* TODO 6: حركات تظهر مع التمرير (CSS فقط) */
+@supports (animation-timeline: view()) {
+  .scroll-reveal {
+    animation: fadeInUp linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 35%;
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .scroll-reveal {
+    animation: fadeInUp 0.7s ease both;
+  }
+}
